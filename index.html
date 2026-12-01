@@ -1,0 +1,2045 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Yaumiyah ✨" />
+  <meta name="theme-color" content="#FF8FB1" />
+  <title>Yaumiyah Muslimah ✨ — Tracker Ibadah Kawaii</title>
+
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF8FB',
+            bubblegum: '#FF8FB1',
+            bubblegumLight: '#FFB3C6',
+            bubblegumDark: '#F25C8A',
+            sky: '#7BD3EA',
+            skyLight: '#A0E9FF',
+            skyDark: '#3BB4D6',
+            lavender: '#B983FF',
+            lavenderLight: '#D4ADFC',
+            lavenderDark: '#945CE6',
+            mint: '#72EFDD',
+            mintLight: '#A8F9D8',
+            mintDark: '#38C9B4',
+            sunny: '#FFD166',
+            sunnyLight: '#FFF3B0',
+            sunnyDark: '#F0B429',
+            peach: '#FFADAD',
+            ink: '#382647',
+          },
+          boxShadow: {
+            kawaii: '0 4px 0px #382647',
+            kawaiiSm: '0 3px 0px #382647',
+            kawaiiLg: '0 6px 0px #382647',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      background-color: #FFF8FB;
+      color: #382647;
+      font-family: 'Nunito', sans-serif;
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(#FF8FB1 1.4px, transparent 1.4px),
+        radial-gradient(#B983FF 1.4px, #FFF8FB 1.4px);
+      background-size: 34px 34px;
+      background-position: 0 0, 17px 17px;
+    }
+
+    /* Mencegah auto-zoom di iOS Safari saat input disentuh */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    .kawaii-card {
+      background: #FFFFFF;
+      border: 2.5px solid #382647;
+      border-radius: 1.6rem;
+      box-shadow: 0 4px 0px #382647;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+    }
+
+    .kawaii-btn {
+      border: 2.5px solid #382647;
+      box-shadow: 0 3px 0px #382647;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kawaii-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0px 0px #382647;
+    }
+
+    .squish-tap:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    .float-anim {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg) scale(0.85); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF0F6; }
+    ::-webkit-scrollbar-thumb { background: #FF8FB1; border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-bubblegum selection:text-white">
+
+  <!-- Toast Notification Container (Pengganti alert) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] flex flex-col items-center gap-2 w-full max-w-sm px-4 pointer-events-none"></div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer"></div>
+
+  <!-- ==================== 1. AUTH / WELCOME SCREEN ==================== -->
+  <section id="auth-screen" class="min-h-[88vh] flex items-center justify-center px-4">
+    <div class="kawaii-card w-full max-w-md p-6 sm:p-8 bg-white relative overflow-hidden">
+      <!-- Dekorasi Pastel Bubbles -->
+      <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-sunnyLight border-2 border-ink/10 pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-skyLight border-2 border-ink/10 pointer-events-none"></div>
+
+      <div class="relative z-10 text-center">
+        <div id="auth-hero-avatar" class="w-24 h-24 mx-auto mb-3 float-anim"></div>
+        <div class="inline-flex items-center gap-1.5 bg-lavenderLight border-2 border-ink text-ink text-xs font-extrabold px-3.5 py-1 rounded-full shadow-kawaiiSm mb-2">
+          <span>✨</span> Multi-User Cloud &amp; iOS Safari Ready
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">Yaumiyah Muslimah</h1>
+        <p class="text-sm text-ink/75 font-bold mt-1">
+          Tracker ibadah harian ceria, imut, &amp; istiqomah bersama ✨
+        </p>
+      </div>
+
+      <!-- Form Masuk / Daftar -->
+      <div class="relative z-10 mt-6 space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-1">Nama Panggilan (Saat Daftar / Tamu)</label>
+          <input type="text" id="auth-name" placeholder="Contoh: Ukhti Aisyah" class="w-full px-4 py-2.5 rounded-2xl border-2 border-ink bg-cream focus:bg-white focus:outline-none font-bold text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-1">Email</label>
+          <input type="email" id="auth-email" placeholder="ukhti@email.com" class="w-full px-4 py-2.5 rounded-2xl border-2 border-ink bg-cream focus:bg-white focus:outline-none font-bold text-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-1">Password</label>
+          <input type="password" id="auth-password" placeholder="Minimal 6 karakter" class="w-full px-4 py-2.5 rounded-2xl border-2 border-ink bg-cream focus:bg-white focus:outline-none font-bold text-ink" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="handleEmailSignIn()" class="kawaii-btn bg-bubblegum hover:bg-bubblegumDark text-white font-display font-bold py-3 rounded-2xl text-sm">
+            Masuk 🌷
+          </button>
+          <button onclick="handleEmailSignUp()" class="kawaii-btn bg-sunny hover:bg-sunnyDark text-ink font-display font-bold py-3 rounded-2xl text-sm">
+            Daftar Baru ✨
+          </button>
+        </div>
+
+        <div class="relative flex py-1.5 items-center">
+          <div class="flex-grow border-t-2 border-dashed border-ink/20"></div>
+          <span class="flex-shrink mx-3 text-xs font-extrabold text-ink/50">ATAU</span>
+          <div class="flex-grow border-t-2 border-dashed border-ink/20"></div>
+        </div>
+
+        <button onclick="handleGoogleSignIn()" class="kawaii-btn w-full bg-white hover:bg-skyLight/40 text-ink font-extrabold py-3 rounded-2xl text-sm flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+          Masuk dengan Google
+        </button>
+
+        <button onclick="handleGuestSignIn()" class="kawaii-btn w-full bg-mintLight hover:bg-mint text-ink font-display font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2">
+          <span>🎀</span> Mode Tamu (Langsung Pakai Tanpa Daftar)
+        </button>
+
+        <button onclick="openModal('ios-guide-modal')" class="w-full text-center text-xs font-extrabold text-bubblegumDark hover:underline pt-1">
+          🍎 Pengguna iPhone / iPad? Lihat Cara Pasang di Layar Utama
+        </button>
+
+        <!-- Copyright Pill pada Welcome Screen -->
+        <div class="pt-3 mt-1 border-t-2 border-dashed border-ink/15 text-center">
+          <span class="inline-flex items-center gap-1.5 bg-sunnyLight border-2 border-ink px-4 py-1 rounded-full text-xs font-extrabold text-ink shadow-kawaiiSm">
+            <span>🌸</span> © 2026, Blveskeii
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN APPLICATION ==================== -->
+  <div id="main-app" class="hidden max-w-2xl mx-auto px-4 space-y-5">
+
+    <!-- Top Utility Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button onclick="openModal('ios-guide-modal')" class="kawaii-btn bg-white px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1">
+          <span>🍎</span> <span class="hidden sm:inline">Pasang</span> iOS
+        </button>
+        <span id="cloud-status-pill" class="bg-mintLight border-2 border-ink px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1 shadow-kawaiiSm">
+          <span>☁️</span> <span id="cloud-status-text">Cloud Sync Aktif</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="openShareCardModal()" class="kawaii-btn bg-sunny px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1">
+          <span>📸</span> Kartu Yaumiyah
+        </button>
+        <button onclick="handleSignOut()" class="kawaii-btn bg-peach px-3 py-1.5 rounded-full text-xs font-extrabold text-ink">
+          Keluar
+        </button>
+      </div>
+    </div>
+
+    <!-- User Profile & Greeting Banner -->
+    <header class="kawaii-card p-5 bg-gradient-to-br from-bubblegumLight/55 via-white to-lavenderLight/55 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-3.5">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <button onclick="openProfileModal()" class="relative shrink-0 group cursor-pointer" title="Ubah Nama & Avatar">
+            <div id="header-avatar-box" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border-2.5 border-ink p-1 shadow-kawaiiSm group-hover:scale-105 transition"></div>
+            <span class="absolute -bottom-1 -right-1 bg-sunny border-2 border-ink rounded-full w-7 h-7 flex items-center justify-center text-xs shadow-xs">✏️</span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span id="level-badge" class="bg-lavenderLight border-2 border-ink text-ink text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                🌸 Pemula Istiqomah
+              </span>
+              <span class="bg-sunny border-2 border-ink text-ink text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                🔥 <span id="streak-days">0</span> Hari
+              </span>
+            </div>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-ink truncate">
+              Assalamu'alaikum, <span id="greeting-username" class="text-bubblegumDark">Ukhti Shalihah</span>! 🌸
+            </h1>
+            <button onclick="openProfileModal()" class="text-xs font-extrabold text-ink/75 hover:text-bubblegumDark underline mt-0.5 inline-flex items-center gap-1">
+              Edit Nama &amp; Pilih Avatar Chibi ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Real-Time Prayer Schedule Card (Ganti-Ganti Kota) -->
+    <section class="kawaii-card p-5 bg-gradient-to-br from-skyLight/55 via-white to-mintLight/45">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b-2 border-dashed border-ink/15">
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-lg">🕌</span>
+            <h2 class="font-display text-lg font-bold text-ink">Jadwal Sholat</h2>
+            <span id="active-city-badge" class="bg-sky border-2 border-ink text-ink text-xs font-extrabold px-3 py-0.5 rounded-full shadow-kawaiiSm">
+              Jakarta
+            </span>
+          </div>
+          <p id="hijri-date-display" class="text-xs font-bold text-ink/75 mt-1">Memuat kalender Hijriyah...</p>
+        </div>
+
+        <button onclick="openCityModal()" class="kawaii-btn bg-bubblegum hover:bg-bubblegumDark text-white font-display font-bold text-xs px-3.5 py-2 rounded-2xl flex items-center gap-1.5">
+          <span>📍</span> Ganti Kota
+        </button>
+      </div>
+
+      <!-- Countdown Sholat Berikutnya -->
+      <div class="mt-3 bg-white border-2 border-ink rounded-2xl p-3 flex items-center justify-between gap-2 shadow-kawaiiSm">
+        <div class="flex items-center gap-2.5">
+          <span id="next-prayer-emoji" class="text-2xl">⏰</span>
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-ink/60">Menuju Waktu Sholat</p>
+            <p id="next-prayer-label" class="font-display text-base font-bold text-ink">Menghitung...</p>
+          </div>
+        </div>
+        <div class="bg-sunny border-2 border-ink px-3 py-1.5 rounded-xl font-display font-bold text-sm sm:text-base text-ink tabular-nums">
+          <span id="next-prayer-countdown">--:--:--</span>
+        </div>
+      </div>
+
+      <!-- 6 Waktu Sholat (Subuh, Dhuha, Dzuhur, Ashar, Maghrib, Isya) -->
+      <div id="prayer-grid" class="mt-3.5 grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <!-- Diisi via JS -->
+      </div>
+    </section>
+
+    <!-- Date Selector, Progress Bar & Mode Haid / Udzur -->
+    <section class="kawaii-card p-5 bg-white">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-1.5">
+          <button onclick="changeSelectedDate(-1)" aria-label="Hari sebelumnya" class="kawaii-btn bg-cream w-9 h-9 rounded-xl flex items-center justify-center font-bold">◀</button>
+          <input type="date" id="date-picker" onchange="handleDateChange(this.value)" class="kawaii-btn bg-lavenderLight/60 px-3 py-1.5 rounded-xl font-display font-bold text-sm text-ink cursor-pointer" />
+          <button onclick="changeSelectedDate(1)" aria-label="Hari berikutnya" class="kawaii-btn bg-cream w-9 h-9 rounded-xl flex items-center justify-center font-bold">▶</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="goToToday()" class="kawaii-btn bg-mintLight px-3 py-1.5 rounded-xl text-xs font-extrabold text-ink">
+            Hari Ini
+          </button>
+          <button onclick="toggleUdzurMode()" id="udzur-toggle-btn" class="kawaii-btn bg-peach/70 px-3 py-1.5 rounded-xl text-xs font-extrabold text-ink flex items-center gap-1">
+            <span>🌺</span> <span id="udzur-toggle-text">Mode Haid: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="bg-cream border-2 border-ink rounded-2xl p-3.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-display font-bold text-sm text-ink">Progres Yaumiyah Harian</span>
+          <span id="daily-progress-label" class="font-display font-bold text-base text-bubblegumDark">0% (0/10)</span>
+        </div>
+        <div class="w-full h-5 bg-white border-2 border-ink rounded-full overflow-hidden p-0.5">
+          <div id="daily-progress-bar" class="h-full rounded-full bg-gradient-to-r from-bubblegum via-sunny to-mint transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="udzur-active-banner" class="hidden text-xs font-extrabold text-bubblegumDark mt-2">
+          🌺 Mode Haid / Udzur aktif: Ibadah sholat otomatis terhitung aman. Yuk perbanyak dzikir, infak, murojaah &amp; istighfar!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 10 DAILY IBADAH CHECKLIST ==================== -->
+    <main class="space-y-4">
+
+      <!-- 1. Sholat 5 Waktu -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-bubblegumLight/35 to-white">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-bubblegum border-2 border-ink text-white font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">1</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Sholat Fardhu 5 Waktu</h3>
+              <p class="text-xs font-bold text-ink/65">Tap setiap waktu sholat yang sudah ditunaikan</p>
+            </div>
+          </div>
+          <button onclick="toggleAllSholat5()" id="btn-all-s5" class="kawaii-btn bg-white px-2.5 py-1 rounded-xl text-xs font-extrabold text-ink">
+            Semua ✓
+          </button>
+        </div>
+        <div id="sholat5-container" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- 2. Sholat Dhuha -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-sunnyLight/55 to-white">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sunny border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">2</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Sholat Dhuha ☀️</h3>
+              <p class="text-xs font-bold text-ink/65">Sedekah bagi setiap persendian tubuh</p>
+            </div>
+          </div>
+          <button onclick="toggleSimpleCheck('dhuha')" id="check-btn-dhuha" class="kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white">
+            ⬜
+          </button>
+        </div>
+        <div id="dhuha-rakaat-wrapper" class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 border-2 border-ink/15 rounded-2xl p-2.5">
+          <span class="text-xs font-extrabold text-ink/75 pl-1">Jumlah Rakaat:</span>
+          <div id="dhuha-rakaat-buttons" class="flex gap-1.5">
+            <!-- 2, 4, 6, 8 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Sholat Tahajud & Witir -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-lavenderLight/45 to-white">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-8 h-8 rounded-xl bg-lavender border-2 border-ink text-white font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">3</span>
+          <div>
+            <h3 class="font-display text-lg font-bold text-ink">Sholat Tahajud &amp; Witir 🌙</h3>
+            <p class="text-xs font-bold text-ink/65">Qiyamullail &amp; penutup sholat malam</p>
+          </div>
+        </div>
+        <div id="tahajud-wrapper" class="grid grid-cols-2 gap-2.5">
+          <button onclick="toggleTahajudSub('tahajud')" id="btn-sub-tahajud" class="kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-white">
+            <span>🌌</span> Sholat Tahajud
+          </button>
+          <button onclick="toggleTahajudSub('witir')" id="btn-sub-witir" class="kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-white">
+            <span>✨</span> Sholat Witir
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Sholat Rawatib -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-skyLight/45 to-white">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">4</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Sholat Sunnah Rawatib</h3>
+              <p id="rawatib-rakaat-subtitle" class="text-xs font-bold text-ink/65">0 / 12 Rakaat Muakkad</p>
+            </div>
+          </div>
+          <button onclick="toggleAllRawatib()" id="btn-all-rawatib" class="kawaii-btn bg-white px-2.5 py-1 rounded-xl text-xs font-extrabold text-ink">
+            Semua ✓
+          </button>
+        </div>
+        <div id="rawatib-container" class="flex flex-wrap gap-2">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- 5. Dzikir Pagi dan Petang -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-mintLight/45 to-white">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-mint border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">5</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Dzikir Pagi &amp; Petang</h3>
+              <p class="text-xs font-bold text-ink/65">Perisai kebaikan di pagi &amp; sore hari</p>
+            </div>
+          </div>
+          <button onclick="openModal('dzikir-guide-modal')" class="kawaii-btn bg-sunny px-2.5 py-1 rounded-xl text-xs font-extrabold text-ink">
+            📖 Bacaan
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="toggleDzikirSub('pagi')" id="btn-dzikir-pagi" class="kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-white">
+            <span>☀️</span> Dzikir Pagi
+          </button>
+          <button onclick="toggleDzikirSub('petang')" id="btn-dzikir-petang" class="kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-white">
+            <span>🌙</span> Dzikir Petang
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. Tilawah -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-peach/35 to-white">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-peach border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">6</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Tilawah Al-Qur'an 📖</h3>
+              <p class="text-xs font-bold text-ink/65">Catat surah &amp; ayat yang dibaca hari ini</p>
+            </div>
+          </div>
+          <button onclick="toggleSimpleCheck('tilawah')" id="check-btn-tilawah" class="kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white">
+            ⬜
+          </button>
+        </div>
+        <input type="text" id="input-note-tilawah" oninput="updateNoteField('tilawah', this.value)" placeholder="Contoh: QS. Al-Kahfi ayat 1-20 / 2 halaman..." class="mt-3 w-full px-3.5 py-2.5 rounded-2xl border-2 border-ink bg-white focus:outline-none font-bold text-ink" />
+      </div>
+
+      <!-- 7. Infak min. Rp1.000 sehari -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-sunnyLight/65 to-white">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sunny border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">7</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Infak Min. Seribu Sehari 🪙</h3>
+              <p class="text-xs font-bold text-ink/65">Total infak terkumpul: <span id="cumulative-infak-text" class="text-bubblegumDark font-extrabold">Rp 0</span></p>
+            </div>
+          </div>
+          <button onclick="toggleSimpleCheck('infak')" id="check-btn-infak" class="kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white">
+            ⬜
+          </button>
+        </div>
+
+        <div class="mt-3 space-y-2.5">
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="addInfakQuick(1000)" class="kawaii-btn bg-white hover:bg-sunnyLight py-2 rounded-xl text-xs font-extrabold text-ink">+1rb</button>
+            <button onclick="addInfakQuick(2000)" class="kawaii-btn bg-white hover:bg-sunnyLight py-2 rounded-xl text-xs font-extrabold text-ink">+2rb</button>
+            <button onclick="addInfakQuick(5000)" class="kawaii-btn bg-white hover:bg-sunnyLight py-2 rounded-xl text-xs font-extrabold text-ink">+5rb</button>
+            <button onclick="addInfakQuick(10000)" class="kawaii-btn bg-white hover:bg-sunnyLight py-2 rounded-xl text-xs font-extrabold text-ink">+10rb</button>
+          </div>
+          <div class="flex items-center gap-2 bg-white border-2 border-ink rounded-2xl px-3.5 py-2">
+            <span class="font-display font-bold text-ink">Rp</span>
+            <input type="number" id="input-infak-nominal" min="0" step="500" oninput="updateInfakNominal(this.value)" placeholder="1000" class="w-full bg-transparent focus:outline-none font-display font-bold text-ink" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Hafalan min. 1 ayat -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-lavenderLight/40 to-white">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-lavender border-2 border-ink text-white font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">8</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Hafalan Min. 1 Ayat 🌟</h3>
+              <p class="text-xs font-bold text-ink/65">Ziyadah hafalan ayat baru hari ini</p>
+            </div>
+          </div>
+          <button onclick="toggleSimpleCheck('hafalan')" id="check-btn-hafalan" class="kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white">
+            ⬜
+          </button>
+        </div>
+        <input type="text" id="input-note-hafalan" oninput="updateNoteField('hafalan', this.value)" placeholder="Contoh: QS. Al-Mulk ayat 1-2..." class="mt-3 w-full px-3.5 py-2.5 rounded-2xl border-2 border-ink bg-white focus:outline-none font-bold text-ink" />
+      </div>
+
+      <!-- 9. Murojaah Hafalan -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-skyLight/40 to-white">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-sky border-2 border-ink text-ink font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">9</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Murojaah Hafalan 🔁</h3>
+              <p class="text-xs font-bold text-ink/65">Mengulang hafalan lama agar semakin mutqin</p>
+            </div>
+          </div>
+          <button onclick="toggleSimpleCheck('murojaah')" id="check-btn-murojaah" class="kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white">
+            ⬜
+          </button>
+        </div>
+        <input type="text" id="input-note-murojaah" oninput="updateNoteField('murojaah', this.value)" placeholder="Contoh: Juz 30 / QS. An-Naba..." class="mt-3 w-full px-3.5 py-2.5 rounded-2xl border-2 border-ink bg-white focus:outline-none font-bold text-ink" />
+      </div>
+
+      <!-- 10. Istighfar 100x -->
+      <div class="kawaii-card p-5 bg-gradient-to-br from-bubblegumLight/45 via-lavenderLight/30 to-white">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-bubblegum border-2 border-ink text-white font-display font-bold flex items-center justify-center text-sm shadow-kawaiiSm">10</span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">Istighfar 100× 📿</h3>
+              <p class="text-xs font-bold text-ink/65">Astaghfirullahal 'Azhim wa atubu ilaih</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleTasbihSound()" id="sound-toggle-btn" class="kawaii-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold" title="Suara Tasbih">🔔</button>
+            <button onclick="resetTasbihCount()" class="kawaii-btn bg-peach px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-ink">Reset</button>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-ink rounded-2xl p-4 text-center shadow-kawaiiSm">
+          <div class="flex items-baseline justify-center gap-1.5">
+            <span id="tasbih-value" class="font-display text-5xl font-bold text-bubblegumDark tabular-nums">0</span>
+            <span class="font-display text-lg font-bold text-ink/50">/ 100</span>
+          </div>
+
+          <div class="w-full h-3.5 bg-cream border-2 border-ink rounded-full overflow-hidden my-3">
+            <div id="tasbih-bar" class="h-full bg-gradient-to-r from-lavender to-bubblegum transition-all duration-200" style="width: 0%"></div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2">
+            <button onclick="tapTasbih(1)" class="col-span-6 kawaii-btn squish-tap bg-bubblegum hover:bg-bubblegumDark text-white font-display font-bold py-4 rounded-2xl text-lg flex items-center justify-center gap-1.5">
+              <span>🌸</span> Tap +1
+            </button>
+            <button onclick="tapTasbih(10)" class="col-span-3 kawaii-btn squish-tap bg-sunny text-ink font-display font-bold py-4 rounded-2xl text-base">
+              +10
+            </button>
+            <button onclick="tapTasbih(33)" class="col-span-3 kawaii-btn squish-tap bg-mintLight text-ink font-display font-bold py-4 rounded-2xl text-base">
+              +33
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Share Card CTA Button -->
+    <div class="pt-1">
+      <button onclick="openShareCardModal()" class="kawaii-btn w-full bg-gradient-to-r from-bubblegumLight via-sunnyLight to-mintLight text-ink font-display font-bold py-4 rounded-3xl text-base flex items-center justify-center gap-2">
+        <span>✨</span> Buat &amp; Simpan Kartu Yaumiyah (PNG)
+      </button>
+    </div>
+
+    <!-- Main App Footer with Copyright -->
+    <footer class="pt-3 pb-2 text-center">
+      <div class="inline-flex items-center gap-2 bg-white border-2 border-ink px-4 py-1.5 rounded-full shadow-kawaiiSm text-xs font-extrabold text-ink">
+        <span>🌷</span>
+        <span>© 2026, Blveskeii</span>
+        <span>✨</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== MODAL: EDIT PROFILE & AVATAR ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+    <div class="kawaii-card bg-cream w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink/15">
+        <h3 class="font-display text-xl font-bold text-ink">Kustomisasi Profil ✨</h3>
+        <button onclick="closeModal('profile-modal')" class="kawaii-btn bg-peach w-9 h-9 rounded-xl font-bold">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-1.5">Nama Panggilan User</label>
+          <input type="text" id="profile-name-field" maxlength="30" placeholder="Misal: Ukhti Aisyah" class="w-full px-4 py-3 rounded-2xl border-2 border-ink bg-white font-display font-bold text-ink focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-2">Pilih Avatar Chibi Muslimah (6 Pilihan Pastel)</label>
+          <div id="avatar-selector-grid" class="grid grid-cols-3 gap-3">
+            <!-- 6 SVG Chibi Muslimah diisi via JS -->
+          </div>
+        </div>
+
+        <button onclick="saveUserProfile()" class="kawaii-btn w-full bg-mint hover:bg-mintDark text-ink font-display font-bold py-3.5 rounded-2xl text-base">
+          Simpan Profil 🌸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CHANGE CITY ==================== -->
+  <div id="city-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+    <div class="kawaii-card bg-cream w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink/15">
+        <h3 class="font-display text-xl font-bold text-ink">Ganti Kota Jadwal Sholat 📍</h3>
+        <button onclick="closeModal('city-modal')" class="kawaii-btn bg-peach w-9 h-9 rounded-xl font-bold">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-1">Cari Nama Kota</label>
+          <div class="flex gap-2">
+            <input type="text" id="city-input-field" placeholder="Ketik kota, misal: Binjai, Makkah..." class="flex-1 px-3.5 py-2.5 rounded-2xl border-2 border-ink bg-white font-bold text-ink focus:outline-none" onkeydown="if(event.key==='Enter') submitCitySearch()" />
+            <button onclick="submitCitySearch()" class="kawaii-btn bg-bubblegum text-white font-display font-bold px-4 py-2.5 rounded-2xl text-sm">
+              Cari
+            </button>
+          </div>
+        </div>
+
+        <button onclick="useCurrentGPSLocation()" id="gps-detect-btn" class="kawaii-btn w-full bg-skyLight hover:bg-sky text-ink font-display font-bold py-2.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+          <span>🛰️</span> Gunakan Lokasi GPS Saat Ini
+        </button>
+
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-ink/75 mb-2">Pilihan Cepat Kota Indonesia</p>
+          <div id="quick-cities-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KARTU YAUMIYAH (SHARE & PNG) ==================== -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4">
+    <div class="kawaii-card bg-cream w-full max-w-md p-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink/15">
+        <h3 class="font-display text-lg font-bold text-ink">Kartu Yaumiyah ✨</h3>
+        <button onclick="closeModal('share-modal')" class="kawaii-btn bg-peach w-9 h-9 rounded-xl font-bold">✕</button>
+      </div>
+
+      <!-- Preview Kartu -->
+      <div class="my-4 rounded-3xl border-[2.5px] border-ink p-5 bg-gradient-to-br from-bubblegumLight/60 via-sunnyLight/50 to-skyLight/60 shadow-kawaii text-center">
+        <div id="share-card-avatar" class="w-16 h-16 mx-auto rounded-full bg-white border-2 border-ink p-1 mb-2"></div>
+        <span class="inline-block bg-white border-2 border-ink text-[11px] font-extrabold px-3 py-0.5 rounded-full">
+          ✨ Yaumiyah Muslimah
+        </span>
+        <h4 id="share-card-name" class="font-display text-xl font-bold text-ink mt-1">Ukhti Shalihah</h4>
+        <p id="share-card-meta" class="text-xs font-extrabold text-ink/75">Jakarta • Hari Ini</p>
+
+        <div class="my-3 bg-white border-2 border-ink rounded-2xl p-3 shadow-kawaiiSm">
+          <p class="text-[11px] font-extrabold text-ink/60">CAPAIAN IBADAH HARIAN</p>
+          <p id="share-card-score" class="font-display text-3xl font-bold text-bubblegumDark">0% (0/10)</p>
+          <p id="share-card-streak" class="text-xs font-extrabold text-ink mt-0.5">🔥 Streak 0 Hari</p>
+        </div>
+
+        <div id="share-card-pills" class="flex flex-wrap justify-center gap-1.5">
+          <!-- Daftar amalan selesai -->
+        </div>
+
+        <p class="mt-3 pt-2 border-t border-dashed border-ink/25 text-[11px] font-extrabold text-ink/70">
+          © 2026, Blveskeii
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="exportShareCardPNG()" class="kawaii-btn bg-mintLight hover:bg-mint text-ink font-display font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-1.5">
+          <span>📥</span> Unduh PNG
+        </button>
+        <button onclick="copyReportText()" class="kawaii-btn bg-sunny hover:bg-sunnyDark text-ink font-display font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-1.5">
+          <span>📋</span> Salin Teks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANDUAN iOS SAFARI ==================== -->
+  <div id="ios-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+    <div class="kawaii-card bg-cream w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink/15">
+        <h3 class="font-display text-lg font-bold text-ink">Pasang di Layar Utama iPhone 🍎</h3>
+        <button onclick="closeModal('ios-guide-modal')" class="kawaii-btn bg-peach w-9 h-9 rounded-xl font-bold">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm font-bold text-ink/85">
+        <div class="bg-white border-2 border-ink rounded-2xl p-3">
+          1. Buka link web ini di browser <strong>Safari</strong> pada iPhone atau iPad kamu.
+        </div>
+        <div class="bg-white border-2 border-ink rounded-2xl p-3">
+          2. Ketuk ikon <strong>Bagikan (Share)</strong> <span class="inline-block bg-skyLight px-2 py-0.5 rounded-lg border border-ink">⬆️</span> di bar bawah Safari.
+        </div>
+        <div class="bg-white border-2 border-ink rounded-2xl p-3">
+          3. Pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong> ➕ lalu ketuk <strong>Tambah</strong>.
+        </div>
+        <div class="bg-mintLight/70 border-2 border-ink rounded-2xl p-3 text-xs">
+          ✨ Ikon <strong>Yaumiyah ✨</strong> akan tampil di Home Screen iPhone dengan layar penuh tanpa bar browser!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANDUAN DZIKIR SINGKAT ==================== -->
+  <div id="dzikir-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
+    <div class="kawaii-card bg-cream w-full max-w-md p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink/15">
+        <h3 class="font-display text-lg font-bold text-ink">Panduan Dzikir Pagi &amp; Petang 🌿</h3>
+        <button onclick="closeModal('dzikir-guide-modal')" class="kawaii-btn bg-peach w-9 h-9 rounded-xl font-bold">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs font-bold text-ink/85">
+        <div class="bg-white border-2 border-ink rounded-2xl p-3.5">
+          <p class="text-bubblegumDark font-extrabold mb-1">1. Ayat Kursi (1×)</p>
+          <p class="leading-relaxed">Dibaca pagi dan petang untuk mendapatkan penjagaan Allah hingga waktu berikutnya.</p>
+        </div>
+        <div class="bg-white border-2 border-ink rounded-2xl p-3.5">
+          <p class="text-bubblegumDark font-extrabold mb-1">2. Al-Ikhlas, Al-Falaq, An-Naas (3×)</p>
+          <p class="leading-relaxed">Mencukupkan dan melindungi diri dari segala keburukan.</p>
+        </div>
+        <div class="bg-white border-2 border-ink rounded-2xl p-3.5">
+          <p class="text-bubblegumDark font-extrabold mb-1">3. Sayyidul Istighfar (1×)</p>
+          <p class="leading-relaxed">"Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana 'abduka..."</p>
+        </div>
+        <div class="bg-white border-2 border-ink rounded-2xl p-3.5">
+          <p class="text-bubblegumDark font-extrabold mb-1">4. Dzikir Perlindungan (3×)</p>
+          <p class="leading-relaxed">"Bismillahilladzi la yadhurru ma'asmihi syai'un fil ardhi wa la fis sama'i wa Huwas Sami'ul 'Alim."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden High-Res Canvas untuk Ekspor PNG -->
+  <canvas id="png-export-canvas" width="760" height="1020" class="hidden"></canvas>
+
+  <!-- ==================== FIREBASE & APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      GoogleAuthProvider,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Konfigurasi Firebase Project: yaumiyah-muslimah
+    const firebaseConfig = {
+      apiKey: "AIzaSyDqEuyzcMsuvDSR2b4pISwMhh5cVC_izYc",
+      authDomain: "yaumiyah-muslimah.firebaseapp.com",
+      projectId: "yaumiyah-muslimah",
+      storageBucket: "yaumiyah-muslimah.firebasestorage.app",
+      messagingSenderId: "924888789260",
+      appId: "1:924888789260:web:c560b294c6a539d6b99929",
+      measurementId: "G-NLFHZE400Y"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Inisialisasi Analytics secara aman pada GitHub Pages / Vercel / iOS Safari
+    let analytics = null;
+    (async () => {
+      try {
+        if (await isSupported()) {
+          analytics = getAnalytics(app);
+        }
+      } catch (e) {
+        // Lewati jika analytics diblokir browser/mode privasi
+      }
+    })();
+
+    // ==================== CONSTANTS & CHIBI AVATARS ====================
+    const INDONESIAN_CITIES = [
+      'Jakarta', 'Binjai', 'Medan', 'Bandung', 'Surabaya',
+      'Yogyakarta', 'Makassar', 'Semarang', 'Palembang', 'Malang'
+    ];
+
+    const SHOLAT_5_LIST = [
+      { key: 'subuh', label: 'Subuh' },
+      { key: 'dzuhur', label: 'Dzuhur' },
+      { key: 'ashar', label: 'Ashar' },
+      { key: 'maghrib', label: 'Maghrib' },
+      { key: 'isya', label: 'Isya' }
+    ];
+
+    const RAWATIB_LIST = [
+      { key: 'q_subuh', label: '2 Qobliyah Subuh', rakaat: 2 },
+      { key: 'q_dzuhur', label: '4 Qobliyah Dzuhur', rakaat: 4 },
+      { key: 'b_dzuhur', label: '2 Ba\'diyah Dzuhur', rakaat: 2 },
+      { key: 'b_maghrib', label: '2 Ba\'diyah Maghrib', rakaat: 2 },
+      { key: 'b_isya', label: '2 Ba\'diyah Isya', rakaat: 2 }
+    ];
+
+    // 6 Chibi Hijab Muslimah SVG Avatars dalam palet Strong Pastel
+    const CHIBI_AVATARS = [
+      { id: 0, bg: '#FFB3C6', hijab: '#FF5D8F', inner: '#FFF0F5', bow: '#FFD166', label: 'Bubblegum' },
+      { id: 1, bg: '#A0E9FF', hijab: '#3BB4D6', inner: '#F0FAFF', bow: '#FF8FB1', label: 'Sky Blue' },
+      { id: 2, bg: '#D4ADFC', hijab: '#945CE6', inner: '#F7F0FF', bow: '#72EFDD', label: 'Lavender' },
+      { id: 3, bg: '#A8F9D8', hijab: '#2EC4B6', inner: '#F0FFF9', bow: '#FFD166', label: 'Mint' },
+      { id: 4, bg: '#FFF3B0', hijab: '#F4A261', inner: '#FFFDF0', bow: '#FF8FB1', label: 'Sunny' },
+      { id: 5, bg: '#FFADAD', hijab: '#E63946', inner: '#FFF5F5', bow: '#A0E9FF', label: 'Peach' }
+    ];
+
+    function getAvatarSVG(avatarId = 0) {
+      const a = CHIBI_AVATARS[avatarId] || CHIBI_AVATARS[0];
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="58" fill="${a.bg}" />
+          <!-- Hijab Outer -->
+          <path d="M24 66 C24 30, 96 30, 96 66 C98 92, 86 112, 60 114 C34 112, 22 92, 24 66 Z" fill="${a.hijab}" stroke="#382647" stroke-width="3.5" />
+          <!-- Inner Ciput -->
+          <path d="M36 56 C36 37, 84 37, 84 56 Z" fill="${a.inner}" stroke="#382647" stroke-width="2.5" />
+          <!-- Wajah Chibi -->
+          <ellipse cx="60" cy="64" rx="23" ry="21" fill="#FFE5D9" stroke="#382647" stroke-width="3" />
+          <!-- Mata Berbinar -->
+          <circle cx="51" cy="63" r="3.4" fill="#382647" />
+          <circle cx="50" cy="61.8" r="1.2" fill="#FFFFFF" />
+          <circle cx="69" cy="63" r="3.4" fill="#382647" />
+          <circle cx="68" cy="61.8" r="1.2" fill="#FFFFFF" />
+          <!-- Pipi Merona -->
+          <ellipse cx="45" cy="69" rx="4" ry="2.2" fill="#FF8FB1" opacity="0.75" />
+          <ellipse cx="75" cy="69" rx="4" ry="2.2" fill="#FF8FB1" opacity="0.75" />
+          <!-- Senyum Manis -->
+          <path d="M55 71 Q60 76 65 71" fill="none" stroke="#382647" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Pita Pastel di Hijab -->
+          <g transform="translate(81, 38) rotate(18)">
+            <polygon points="0,0 -10,-6 -10,6" fill="${a.bow}" stroke="#382647" stroke-width="2.2" />
+            <polygon points="0,0 10,-6 10,6" fill="${a.bow}" stroke="#382647" stroke-width="2.2" />
+            <circle cx="0" cy="0" r="3.2" fill="#FFFFFF" stroke="#382647" stroke-width="2" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // ==================== STATE ====================
+    const LOCAL_BACKUP_KEY = 'yaumiyah_muslimah_backup_v2';
+    let currentUser = null;
+    let selectedDateStr = getTodayStr();
+    let soundEnabled = true;
+    let unsubscribeLogs = null;
+    let countdownInterval = null;
+    let prayerTimings = null;
+    let celebratedDays = {};
+
+    let userProfile = {
+      displayName: 'Ukhti Shalihah',
+      avatarId: 0,
+      city: 'Jakarta',
+      customNotes: ''
+    };
+
+    let logsByDate = {};
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createDefaultLog() {
+      return {
+        udzur: false,
+        sholat5: { subuh: false, dzuhur: false, ashar: false, maghrib: false, isya: false },
+        dhuha: { done: false, rakaat: 2 },
+        tahajud: { tahajud: false, witir: false },
+        rawatib: { q_subuh: false, q_dzuhur: false, b_dzuhur: false, b_maghrib: false, b_isya: false },
+        dzikir: { pagi: false, petang: false },
+        tilawah: { done: false, note: '' },
+        infak: { done: false, amount: 1000 },
+        hafalan: { done: false, note: '' },
+        murojaah: { done: false, note: '' },
+        istighfar: { done: false, count: 0 }
+      };
+    }
+
+    function getLogForDate(dateStr) {
+      const base = createDefaultLog();
+      const raw = logsByDate[dateStr];
+      if (!raw) return base;
+      return {
+        ...base,
+        ...raw,
+        sholat5: { ...base.sholat5, ...(raw.sholat5 || {}) },
+        dhuha: { ...base.dhuha, ...(raw.dhuha || {}) },
+        tahajud: { ...base.tahajud, ...(raw.tahajud || {}) },
+        rawatib: { ...base.rawatib, ...(raw.rawatib || {}) },
+        dzikir: { ...base.dzikir, ...(raw.dzikir || {}) },
+        tilawah: { ...base.tilawah, ...(raw.tilawah || {}) },
+        infak: { ...base.infak, ...(raw.infak || {}) },
+        hafalan: { ...base.hafalan, ...(raw.hafalan || {}) },
+        murojaah: { ...base.murojaah, ...(raw.murojaah || {}) },
+        istighfar: { ...base.istighfar, ...(raw.istighfar || {}) }
+      };
+    }
+
+    function saveLocalBackup() {
+      try {
+        const uid = currentUser ? currentUser.uid : 'local';
+        localStorage.setItem(`${LOCAL_BACKUP_KEY}_${uid}`, JSON.stringify({
+          userProfile,
+          logsByDate
+        }));
+      } catch (e) {
+        // Ignore quota errors
+      }
+    }
+
+    function loadLocalBackup(uid) {
+      try {
+        const raw = localStorage.getItem(`${LOCAL_BACKUP_KEY}_${uid}`);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.userProfile) userProfile = { ...userProfile, ...parsed.userProfile };
+        if (parsed.logsByDate) logsByDate = parsed.logsByDate;
+      } catch (e) {
+        // Ignore parse errors
+      }
+    }
+
+    // ==================== CLOUD FIRESTORE SYNC ====================
+    function setCloudStatus(state, customMsg) {
+      const pill = document.getElementById('cloud-status-pill');
+      const text = document.getElementById('cloud-status-text');
+      if (!pill || !text) return;
+
+      if (state === 'syncing') {
+        pill.className = 'bg-skyLight border-2 border-ink px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1 shadow-kawaiiSm';
+        text.textContent = 'Menyimpan...';
+      } else if (state === 'local') {
+        pill.className = 'bg-sunnyLight border-2 border-ink px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1 shadow-kawaiiSm';
+        text.textContent = customMsg || 'Tersimpan Lokal';
+      } else {
+        pill.className = 'bg-mintLight border-2 border-ink px-3 py-1.5 rounded-full text-xs font-extrabold text-ink flex items-center gap-1 shadow-kawaiiSm';
+        text.textContent = 'Cloud Sync Aktif';
+      }
+    }
+
+    async function syncProfileToCloud() {
+      saveLocalBackup();
+      if (!currentUser) return;
+      try {
+        setCloudStatus('syncing');
+        const profileRef = doc(db, 'users', currentUser.uid);
+        await setDoc(profileRef, {
+          ...userProfile,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        setCloudStatus('synced');
+      } catch (err) {
+        console.warn('Firestore profile sync fallback lokal:', err);
+        setCloudStatus('local', 'Mode Lokal (Cek Rules)');
+      }
+    }
+
+    async function syncLogToCloud(dateStr, logData) {
+      logsByDate[dateStr] = logData;
+      saveLocalBackup();
+      if (!currentUser) return;
+      try {
+        setCloudStatus('syncing');
+        const logRef = doc(db, 'users', currentUser.uid, 'logs', dateStr);
+        await setDoc(logRef, {
+          ...logData,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        setCloudStatus('synced');
+      } catch (err) {
+        console.warn('Firestore log sync fallback lokal:', err);
+        setCloudStatus('local', 'Mode Lokal (Cek Rules)');
+      }
+    }
+
+    async function loadUserCloudData(user) {
+      loadLocalBackup(user.uid);
+      if (user.displayName && (!userProfile.displayName || userProfile.displayName === 'Ukhti Shalihah')) {
+        userProfile.displayName = user.displayName;
+      }
+
+      try {
+        const profileRef = doc(db, 'users', user.uid);
+        const snap = await getDoc(profileRef);
+        if (snap.exists()) {
+          userProfile = { ...userProfile, ...snap.data() };
+        } else {
+          await syncProfileToCloud();
+        }
+        setCloudStatus('synced');
+      } catch (err) {
+        setCloudStatus('local', 'Mode Lokal');
+      }
+
+      if (unsubscribeLogs) unsubscribeLogs();
+      try {
+        const logsCol = collection(db, 'users', user.uid, 'logs');
+        unsubscribeLogs = onSnapshot(logsCol, (snapshot) => {
+          snapshot.forEach((docSnap) => {
+            logsByDate[docSnap.id] = docSnap.data();
+          });
+          saveLocalBackup();
+          renderFullUI();
+          setCloudStatus('synced');
+        }, (err) => {
+          console.warn('onSnapshot fallback:', err);
+          setCloudStatus('local', 'Mode Lokal');
+        });
+      } catch (e) {
+        setCloudStatus('local', 'Mode Lokal');
+      }
+    }
+
+    // ==================== AUTH HANDLERS ====================
+    // Tangani hasil redirect Google Sign-In (khusus iOS Safari)
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.code) {
+        showToast(mapAuthErrorMessage(err.code));
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        await loadUserCloudData(user);
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        document.getElementById('date-picker').value = selectedDateStr;
+        renderFullUI();
+        loadPrayerTimesForCity(userProfile.city || 'Jakarta');
+      } else {
+        currentUser = null;
+        if (unsubscribeLogs) unsubscribeLogs();
+        document.getElementById('main-app').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+      }
+    });
+
+    window.handleEmailSignUp = async function () {
+      const name = document.getElementById('auth-name').value.trim() || 'Ukhti Shalihah';
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      if (!email || password.length < 6) {
+        showToast('Masukkan email valid & password minimal 6 karakter ya 🌸');
+        return;
+      }
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: name });
+        userProfile.displayName = name;
+        await syncProfileToCloud();
+        showToast(`Selamat datang, ${name}! ✨`);
+      } catch (err) {
+        showToast(mapAuthErrorMessage(err.code));
+      }
+    };
+
+    window.handleEmailSignIn = async function () {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      if (!email || !password) {
+        showToast('Isi email dan password terlebih dahulu ya 🌸');
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast('Assalamu\'alaikum! Berhasil masuk ✨');
+      } catch (err) {
+        showToast(mapAuthErrorMessage(err.code));
+      }
+    };
+
+    window.handleGoogleSignIn = async function () {
+      const provider = new GoogleAuthProvider();
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      try {
+        if (isIOS) {
+          await signInWithRedirect(auth, provider);
+        } else {
+          await signInWithPopup(auth, provider);
+          showToast('Berhasil masuk dengan Google! 🌸');
+        }
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirectErr) {
+            showToast(mapAuthErrorMessage(redirectErr.code));
+          }
+        } else {
+          showToast(mapAuthErrorMessage(err.code));
+        }
+      }
+    };
+
+    window.handleGuestSignIn = async function () {
+      const typedName = document.getElementById('auth-name').value.trim();
+      try {
+        await signInAnonymously(auth);
+        if (typedName) {
+          userProfile.displayName = typedName;
+          await syncProfileToCloud();
+        }
+        showToast('Masuk sebagai Mode Tamu! Selamat beribadah 🎀');
+      } catch (err) {
+        showToast(mapAuthErrorMessage(err.code));
+      }
+    };
+
+    window.handleSignOut = async function () {
+      try {
+        await signOut(auth);
+        showToast('Sampai jumpa lagi, semoga istiqomah 🌸');
+      } catch (err) {
+        showToast('Gagal keluar akun.');
+      }
+    };
+
+    function mapAuthErrorMessage(code) {
+      if (code === 'auth/unauthorized-domain') {
+        return 'Domain belum didaftarkan di Firebase Console → Authentication → Authorized domains 📍';
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'Aktifkan metode login ini di Firebase Console → Sign-in method ya 🌸';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return 'Email sudah terdaftar, silakan klik tombol Masuk 🌷';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Email atau password kurang tepat, coba periksa lagi ya.';
+      }
+      return 'Terjadi kendala koneksi atau autentikasi. Coba lagi ya 🌸';
+    }
+
+    // ==================== PROGRESS, STREAK & LEVEL ====================
+    function calculateDayMetrics(log) {
+      const u = log.udzur;
+      const s5Done = Object.values(log.sholat5).filter(Boolean).length;
+      const rDone = Object.values(log.rawatib).filter(Boolean).length;
+
+      const scores = [
+        u ? 1 : s5Done / 5,
+        u ? 1 : (log.dhuha.done ? 1 : 0),
+        u ? 1 : ((log.tahajud.tahajud ? 0.5 : 0) + (log.tahajud.witir ? 0.5 : 0)),
+        u ? 1 : rDone / 5,
+        (log.dzikir.pagi ? 0.5 : 0) + (log.dzikir.petang ? 0.5 : 0),
+        log.tilawah.done ? 1 : 0,
+        log.infak.done ? 1 : 0,
+        log.hafalan.done ? 1 : 0,
+        log.murojaah.done ? 1 : 0,
+        (log.istighfar.done || log.istighfar.count >= 100) ? 1 : Math.min(1, (log.istighfar.count || 0) / 100)
+      ];
+
+      const percent = Math.round((scores.reduce((a, b) => a + b, 0) / 10) * 100);
+      const completedItems = scores.filter(s => s >= 0.999).length;
+      return { percent, completedItems, s5Done, rDone };
+    }
+
+    function calculateStreakAndRank() {
+      let streak = 0;
+      const now = new Date();
+      for (let i = 0; i < 365; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const m = calculateDayMetrics(getLogForDate(key));
+        if (m.percent >= 50) {
+          streak++;
+        } else if (i === 0) {
+          continue;
+        } else {
+          break;
+        }
+      }
+
+      let rank = '🌸 Pemula Istiqomah';
+      if (streak >= 30) rank = '👑 Queen of Istiqomah';
+      else if (streak >= 14) rank = '✨ Bintang Taat';
+      else if (streak >= 5) rank = '🌅 Pejuang Subuh';
+
+      return { streak, rank };
+    }
+
+    function calculateCumulativeInfak() {
+      let total = 0;
+      Object.values(logsByDate).forEach((entry) => {
+        if (entry && entry.infak && entry.infak.done) {
+          total += Number(entry.infak.amount) || 0;
+        }
+      });
+      return total;
+    }
+
+    // ==================== PRAYER TIMES (ALADHAN KEMENAG RI + FALLBACK) ====================
+    async function loadPrayerTimesForCity(cityName) {
+      const cleanCity = (cityName || 'Jakarta').trim();
+      document.getElementById('active-city-badge').textContent = cleanCity;
+
+      try {
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(cleanCity)}&country=Indonesia&method=20`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json && json.code === 200 && json.data) {
+          const t = json.data.timings;
+          const h = json.data.date.hijri;
+          prayerTimings = {
+            Subuh: cleanTimeStr(t.Fajr),
+            Dhuha: addMinutesToTime(cleanTimeStr(t.Sunrise), 20),
+            Dzuhur: cleanTimeStr(t.Dhuhr),
+            Ashar: cleanTimeStr(t.Asr),
+            Maghrib: cleanTimeStr(t.Maghrib),
+            Isya: cleanTimeStr(t.Isha)
+          };
+          document.getElementById('hijri-date-display').textContent =
+            `${h.day} ${h.month.en} ${h.year} H • Standar Kemenag RI`;
+          renderPrayerGrid();
+          startNextPrayerCountdown();
+          return;
+        }
+      } catch (e) {
+        // Gunakan fallback jika offline
+      }
+
+      // Fallback jadwal standar Indonesia jika jaringan tidak tersedia
+      prayerTimings = {
+        Subuh: '04:45',
+        Dhuha: '06:25',
+        Dzuhur: '12:05',
+        Ashar: '15:25',
+        Maghrib: '18:10',
+        Isya: '19:22'
+      };
+      document.getElementById('hijri-date-display').textContent = 'Jadwal Estimasi Harian (Mode Offline)';
+      renderPrayerGrid();
+      startNextPrayerCountdown();
+    }
+
+    function cleanTimeStr(raw) {
+      return (raw || '00:00').split(' ')[0];
+    }
+
+    function addMinutesToTime(hhmm, minsToAdd) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const total = h * 60 + m + minsToAdd;
+      const nh = String(Math.floor(total / 60) % 24).padStart(2, '0');
+      const nm = String(total % 60).padStart(2, '0');
+      return `${nh}:${nm}`;
+    }
+
+    function renderPrayerGrid() {
+      if (!prayerTimings) return;
+      const grid = document.getElementById('prayer-grid');
+      const items = [
+        { name: 'Subuh', time: prayerTimings.Subuh, bg: 'bg-lavenderLight/50' },
+        { name: 'Dhuha', time: prayerTimings.Dhuha, bg: 'bg-sunnyLight/60' },
+        { name: 'Dzuhur', time: prayerTimings.Dzuhur, bg: 'bg-skyLight/50' },
+        { name: 'Ashar', time: prayerTimings.Ashar, bg: 'bg-mintLight/50' },
+        { name: 'Maghrib', time: prayerTimings.Maghrib, bg: 'bg-peach/45' },
+        { name: 'Isya', time: prayerTimings.Isya, bg: 'bg-bubblegumLight/50' }
+      ];
+
+      grid.innerHTML = items.map(item => `
+        <div class="${item.bg} border-2 border-ink rounded-2xl p-2 text-center shadow-kawaiiSm">
+          <p class="text-[11px] font-extrabold text-ink/75">${item.name}</p>
+          <p class="font-display font-bold text-sm sm:text-base text-ink tabular-nums">${item.time}</p>
+        </div>
+      `).join('');
+    }
+
+    function startNextPrayerCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      const updateTick = () => {
+        if (!prayerTimings) return;
+        const now = new Date();
+        const schedule = [
+          { name: 'Subuh', time: prayerTimings.Subuh, emoji: '🌌' },
+          { name: 'Dhuha', time: prayerTimings.Dhuha, emoji: '☀️' },
+          { name: 'Dzuhur', time: prayerTimings.Dzuhur, emoji: '🌤️' },
+          { name: 'Ashar', time: prayerTimings.Ashar, emoji: '⛅' },
+          { name: 'Maghrib', time: prayerTimings.Maghrib, emoji: '🌇' },
+          { name: 'Isya', time: prayerTimings.Isya, emoji: '🌙' }
+        ];
+
+        let target = null;
+        for (const s of schedule) {
+          const [hh, mm] = s.time.split(':').map(Number);
+          const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+          if (candidate > now) {
+            target = { ...s, date: candidate };
+            break;
+          }
+        }
+
+        if (!target) {
+          const [hh, mm] = schedule[0].time.split(':').map(Number);
+          const tomorrowSubuh = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
+          target = { ...schedule[0], date: tomorrowSubuh };
+        }
+
+        const diffSec = Math.max(0, Math.floor((target.date - now) / 1000));
+        const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+        const s = String(diffSec % 60).padStart(2, '0');
+
+        document.getElementById('next-prayer-emoji').textContent = target.emoji;
+        document.getElementById('next-prayer-label').textContent = `${target.name} (${target.time})`;
+        document.getElementById('next-prayer-countdown').textContent = `${h}:${m}:${s}`;
+      };
+
+      updateTick();
+      countdownInterval = setInterval(updateTick, 1000);
+    }
+
+    // ==================== CHECKLIST & INTERACTIVE HANDLERS ====================
+    window.changeSelectedDate = function (delta) {
+      const [y, m, d] = selectedDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      selectedDateStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      document.getElementById('date-picker').value = selectedDateStr;
+      renderFullUI();
+    };
+
+    window.handleDateChange = function (val) {
+      if (!val) return;
+      selectedDateStr = val;
+      renderFullUI();
+    };
+
+    window.goToToday = function () {
+      selectedDateStr = getTodayStr();
+      document.getElementById('date-picker').value = selectedDateStr;
+      renderFullUI();
+    };
+
+    window.toggleUdzurMode = function () {
+      const log = getLogForDate(selectedDateStr);
+      log.udzur = !log.udzur;
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+      if (log.udzur) {
+        showToast('Mode Haid / Udzur diaktifkan. Tetap semangat dzikir & infak 🌺');
+      }
+    };
+
+    // 1. Sholat 5 Waktu
+    window.toggleSholat5Item = function (key) {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      log.sholat5[key] = !log.sholat5[key];
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    window.toggleAllSholat5 = function () {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      const allDone = Object.values(log.sholat5).every(Boolean);
+      SHOLAT_5_LIST.forEach(item => { log.sholat5[item.key] = !allDone; });
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // 2. Dhuha & Simple Toggles
+    window.toggleSimpleCheck = function (field) {
+      const log = getLogForDate(selectedDateStr);
+      if (field === 'dhuha' && log.udzur) return;
+      log[field].done = !log[field].done;
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    window.selectDhuhaRakaat = function (rakaat) {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      log.dhuha.rakaat = rakaat;
+      log.dhuha.done = true;
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // 3. Tahajud & Witir
+    window.toggleTahajudSub = function (sub) {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      log.tahajud[sub] = !log.tahajud[sub];
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // 4. Rawatib
+    window.toggleRawatibItem = function (key) {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      log.rawatib[key] = !log.rawatib[key];
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    window.toggleAllRawatib = function () {
+      const log = getLogForDate(selectedDateStr);
+      if (log.udzur) return;
+      const allDone = Object.values(log.rawatib).every(Boolean);
+      RAWATIB_LIST.forEach(item => { log.rawatib[item.key] = !allDone; });
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // 5. Dzikir Pagi & Petang
+    window.toggleDzikirSub = function (sub) {
+      const log = getLogForDate(selectedDateStr);
+      log.dzikir[sub] = !log.dzikir[sub];
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // 6, 8, 9. Notes
+    window.updateNoteField = function (field, text) {
+      const log = getLogForDate(selectedDateStr);
+      log[field].note = text;
+      if (text.trim().length > 0 && !log[field].done) {
+        log[field].done = true;
+      }
+      syncLogToCloud(selectedDateStr, log);
+      renderProgressSectionOnly();
+    };
+
+    // 7. Infak
+    window.addInfakQuick = function (nominal) {
+      const log = getLogForDate(selectedDateStr);
+      log.infak.amount = (Number(log.infak.amount) || 0) + nominal;
+      if (log.infak.amount >= 1000) log.infak.done = true;
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+      showToast(`MasyaAllah! Infak +Rp${nominal.toLocaleString('id-ID')} dicatat 🪙`);
+    };
+
+    window.updateInfakNominal = function (val) {
+      const log = getLogForDate(selectedDateStr);
+      const num = Math.max(0, parseInt(val || '0', 10));
+      log.infak.amount = num;
+      if (num >= 1000) log.infak.done = true;
+      syncLogToCloud(selectedDateStr, log);
+      renderProgressSectionOnly();
+      document.getElementById('cumulative-infak-text').textContent =
+        `Rp ${calculateCumulativeInfak().toLocaleString('id-ID')}`;
+    };
+
+    // 10. Tasbih Istighfar 100x + Gentle Web Audio Sound
+    function playGentlePopSound(isComplete = false) {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isComplete ? 784 : 523.25, ctx.currentTime);
+        if (isComplete) {
+          osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.18);
+        }
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isComplete ? 0.25 : 0.08));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (isComplete ? 0.26 : 0.09));
+      } catch (e) {
+        // Ignore audio restrictions
+      }
+    }
+
+    window.toggleTasbihSound = function () {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔔' : '🔕';
+      showToast(soundEnabled ? 'Suara tasbih aktif 🔔' : 'Suara tasbih dimatikan 🔕');
+    };
+
+    window.tapTasbih = function (step) {
+      const log = getLogForDate(selectedDateStr);
+      const prev = log.istighfar.count || 0;
+      const next = prev + step;
+      log.istighfar.count = next;
+      if (next >= 100) log.istighfar.done = true;
+      syncLogToCloud(selectedDateStr, log);
+
+      const reached100 = prev < 100 && next >= 100;
+      playGentlePopSound(reached100);
+      if (navigator.vibrate) navigator.vibrate(reached100 ? [40, 40, 80] : 15);
+
+      if (reached100) {
+        launchKawaiiConfetti();
+        showToast('MasyaAllah! Target 100× Istighfar selesai! 🎉🌸');
+      }
+      renderFullUI();
+    };
+
+    window.resetTasbihCount = function () {
+      const log = getLogForDate(selectedDateStr);
+      log.istighfar.count = 0;
+      log.istighfar.done = false;
+      syncLogToCloud(selectedDateStr, log);
+      renderFullUI();
+    };
+
+    // ==================== RENDER UI ====================
+    function renderProgressSectionOnly() {
+      const log = getLogForDate(selectedDateStr);
+      const metrics = calculateDayMetrics(log);
+      const { streak, rank } = calculateStreakAndRank();
+
+      document.getElementById('daily-progress-label').textContent = `${metrics.percent}% (${metrics.completedItems}/10)`;
+      document.getElementById('daily-progress-bar').style.width = `${metrics.percent}%`;
+      document.getElementById('streak-days').textContent = streak;
+      document.getElementById('level-badge').textContent = rank;
+
+      styleSquareCheckBtn('check-btn-tilawah', log.tilawah.done);
+      styleSquareCheckBtn('check-btn-infak', log.infak.done);
+      styleSquareCheckBtn('check-btn-hafalan', log.hafalan.done);
+      styleSquareCheckBtn('check-btn-murojaah', log.murojaah.done);
+
+      if (metrics.percent === 100 && !celebratedDays[selectedDateStr]) {
+        celebratedDays[selectedDateStr] = true;
+        launchKawaiiConfetti();
+        showToast('Alhamdulillah 100% Yaumiyah hari ini tercapai! ✨👑');
+      }
+    }
+
+    function styleSquareCheckBtn(id, isChecked) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      if (isChecked) {
+        btn.className = 'kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-mint text-ink';
+        btn.textContent = '✅';
+      } else {
+        btn.className = 'kawaii-btn w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold bg-white text-ink';
+        btn.textContent = '⬜';
+      }
+    }
+
+    function renderFullUI() {
+      const log = getLogForDate(selectedDateStr);
+
+      // Header Profile
+      document.getElementById('greeting-username').textContent = userProfile.displayName || 'Ukhti Shalihah';
+      document.getElementById('header-avatar-box').innerHTML = getAvatarSVG(userProfile.avatarId);
+
+      // Mode Udzur UI
+      const udzurBtn = document.getElementById('udzur-toggle-btn');
+      const udzurText = document.getElementById('udzur-toggle-text');
+      const udzurBanner = document.getElementById('udzur-active-banner');
+      if (log.udzur) {
+        udzurBtn.className = 'kawaii-btn bg-bubblegum text-white px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1';
+        udzurText.textContent = 'Mode Haid: ON';
+        udzurBanner.classList.remove('hidden');
+      } else {
+        udzurBtn.className = 'kawaii-btn bg-peach/70 text-ink px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1';
+        udzurText.textContent = 'Mode Haid: OFF';
+        udzurBanner.classList.add('hidden');
+      }
+
+      // Dimming sholat controls saat mode haid aktif
+      ['sholat5-container', 'dhuha-rakaat-wrapper', 'tahajud-wrapper', 'rawatib-container'].forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.classList.toggle('opacity-50', log.udzur);
+          el.classList.toggle('pointer-events-none', log.udzur);
+        }
+      });
+
+      // 1. Sholat 5 Waktu Pills
+      document.getElementById('sholat5-container').innerHTML = SHOLAT_5_LIST.map(s => {
+        const done = log.udzur || log.sholat5[s.key];
+        return `
+          <button onclick="toggleSholat5Item('${s.key}')" class="kawaii-btn py-2.5 px-1 rounded-2xl font-display font-bold text-xs sm:text-sm flex flex-col items-center gap-0.5 ${
+            done ? 'bg-bubblegum text-white' : 'bg-white text-ink'
+          }">
+            <span>${log.udzur ? '🌺' : (done ? '✅' : '⬜')}</span>
+            <span>${s.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Dhuha
+      styleSquareCheckBtn('check-btn-dhuha', log.udzur || log.dhuha.done);
+      document.getElementById('dhuha-rakaat-buttons').innerHTML = [2, 4, 6, 8].map(r => {
+        const active = (log.dhuha.done || log.udzur) && log.dhuha.rakaat === r;
+        return `
+          <button onclick="selectDhuhaRakaat(${r})" class="kawaii-btn px-2.5 py-1 rounded-xl text-xs font-extrabold ${
+            active ? 'bg-sunny text-ink' : 'bg-cream text-ink/75'
+          }">${r} Rkt</button>
+        `;
+      }).join('');
+
+      // 3. Tahajud & Witir
+      const tDone = log.udzur || log.tahajud.tahajud;
+      const wDone = log.udzur || log.tahajud.witir;
+      document.getElementById('btn-sub-tahajud').className = `kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 ${
+        tDone ? 'bg-lavender text-white' : 'bg-white text-ink'
+      }`;
+      document.getElementById('btn-sub-witir').className = `kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 ${
+        wDone ? 'bg-lavender text-white' : 'bg-white text-ink'
+      }`;
+
+      // 4. Sholat Rawatib
+      let totalRakaat = 0;
+      RAWATIB_LIST.forEach(item => {
+        if (log.udzur || log.rawatib[item.key]) totalRakaat += item.rakaat;
+      });
+      document.getElementById('rawatib-rakaat-subtitle').textContent = log.udzur
+        ? 'Mode Haid / Udzur Aktif'
+        : `${totalRakaat} / 12 Rakaat Muakkad`;
+
+      document.getElementById('rawatib-container').innerHTML = RAWATIB_LIST.map(item => {
+        const done = log.udzur || log.rawatib[item.key];
+        return `
+          <button onclick="toggleRawatibItem('${item.key}')" class="kawaii-btn py-1.5 px-3 rounded-xl text-xs font-extrabold ${
+            done ? 'bg-sky text-ink' : 'bg-white text-ink/80'
+          }">
+            ${done ? '✓ ' : ''}${item.label}
+          </button>
+        `;
+      }).join('');
+
+      // 5. Dzikir Pagi & Petang
+      document.getElementById('btn-dzikir-pagi').className = `kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 ${
+        log.dzikir.pagi ? 'bg-mint text-ink' : 'bg-white text-ink'
+      }`;
+      document.getElementById('btn-dzikir-petang').className = `kawaii-btn py-3 px-3 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 ${
+        log.dzikir.petang ? 'bg-mint text-ink' : 'bg-white text-ink'
+      }`;
+
+      // 6, 8, 9 Notes
+      document.getElementById('input-note-tilawah').value = log.tilawah.note || '';
+      document.getElementById('input-note-hafalan').value = log.hafalan.note || '';
+      document.getElementById('input-note-murojaah').value = log.murojaah.note || '';
+
+      // 7. Infak
+      document.getElementById('input-infak-nominal').value = log.infak.amount;
+      document.getElementById('cumulative-infak-text').textContent =
+        `Rp ${calculateCumulativeInfak().toLocaleString('id-ID')}`;
+
+      // 10. Istighfar Tasbih
+      const count = log.istighfar.count || 0;
+      document.getElementById('tasbih-value').textContent = count;
+      document.getElementById('tasbih-bar').style.width = `${Math.min(100, count)}%`;
+
+      renderProgressSectionOnly();
+    }
+
+    // ==================== MODALS: PROFILE, CITY & SHARE CARD ====================
+    let tempAvatarId = 0;
+
+    window.openProfileModal = function () {
+      tempAvatarId = userProfile.avatarId || 0;
+      document.getElementById('profile-name-field').value = userProfile.displayName || '';
+      renderAvatarPickerGrid();
+      openModal('profile-modal');
+    };
+
+    function renderAvatarPickerGrid() {
+      const grid = document.getElementById('avatar-selector-grid');
+      grid.innerHTML = CHIBI_AVATARS.map(a => `
+        <button type="button" onclick="selectTempAvatar(${a.id})" class="kawaii-btn p-2.5 rounded-2xl flex flex-col items-center gap-1.5 ${
+          tempAvatarId === a.id ? 'bg-sunnyLight ring-2 ring-bubblegumDark' : 'bg-white'
+        }">
+          <div class="w-16 h-16">${getAvatarSVG(a.id)}</div>
+          <span class="text-[11px] font-extrabold text-ink">${a.label}</span>
+        </button>
+      `).join('');
+    }
+
+    window.selectTempAvatar = function (id) {
+      tempAvatarId = id;
+      renderAvatarPickerGrid();
+    };
+
+    window.saveUserProfile = async function () {
+      const newName = document.getElementById('profile-name-field').value.trim() || 'Ukhti Shalihah';
+      userProfile.displayName = newName;
+      userProfile.avatarId = tempAvatarId;
+      await syncProfileToCloud();
+      renderFullUI();
+      closeModal('profile-modal');
+      showToast('Profil & avatar cantik berhasil disimpan! ✨');
+    };
+
+    // Change City Modal
+    window.openCityModal = function () {
+      document.getElementById('city-input-field').value = userProfile.city || '';
+      const grid = document.getElementById('quick-cities-grid');
+      grid.innerHTML = INDONESIAN_CITIES.map(c => {
+        const isCurrent = (userProfile.city || '').toLowerCase() === c.toLowerCase();
+        return `
+          <button onclick="selectQuickCity('${c}')" class="kawaii-btn py-2 px-2.5 rounded-xl text-xs font-extrabold ${
+            isCurrent ? 'bg-sky text-ink' : 'bg-white text-ink/80 hover:bg-skyLight/50'
+          }">${c}</button>
+        `;
+      }).join('');
+      openModal('city-modal');
+    };
+
+    window.selectQuickCity = async function (cityName) {
+      userProfile.city = cityName;
+      await syncProfileToCloud();
+      await loadPrayerTimesForCity(cityName);
+      closeModal('city-modal');
+      showToast(`Jadwal sholat diperbarui ke kota ${cityName} 📍`);
+    };
+
+    window.submitCitySearch = async function () {
+      const val = document.getElementById('city-input-field').value.trim();
+      if (!val) {
+        showToast('Ketik nama kota terlebih dahulu ya 📍');
+        return;
+      }
+      await selectQuickCity(val);
+    };
+
+    window.useCurrentGPSLocation = function () {
+      if (!navigator.geolocation) {
+        showToast('Browser tidak mendukung deteksi GPS.');
+        return;
+      }
+      const btn = document.getElementById('gps-detect-btn');
+      btn.textContent = '⏳ Mendeteksi lokasi...';
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+          const data = await res.json();
+          const detectedCity = data.address?.city || data.address?.town || data.address?.county || 'Jakarta';
+          btn.innerHTML = '<span>🛰️</span> Gunakan Lokasi GPS Saat Ini';
+          await selectQuickCity(detectedCity);
+        } catch (e) {
+          btn.innerHTML = '<span>🛰️</span> Gunakan Lokasi GPS Saat Ini';
+          showToast('Gagal membaca nama kota dari GPS.');
+        }
+      }, () => {
+        btn.innerHTML = '<span>🛰️</span> Gunakan Lokasi GPS Saat Ini';
+        showToast('Izin lokasi GPS ditolak atau tidak aktif.');
+      });
+    };
+
+    // Share Card Modal & Canvas PNG Generator
+    window.openShareCardModal = function () {
+      const log = getLogForDate(selectedDateStr);
+      const metrics = calculateDayMetrics(log);
+      const { streak } = calculateStreakAndRank();
+
+      document.getElementById('share-card-avatar').innerHTML = getAvatarSVG(userProfile.avatarId);
+      document.getElementById('share-card-name').textContent = userProfile.displayName || 'Ukhti Shalihah';
+      document.getElementById('share-card-meta').textContent = `${userProfile.city || 'Jakarta'} • ${selectedDateStr}`;
+      document.getElementById('share-card-score').textContent = `${metrics.percent}% (${metrics.completedItems}/10)`;
+      document.getElementById('share-card-streak').textContent = `🔥 Istiqomah ${streak} Hari Berturut-turut`;
+
+      const badges = [
+        { label: `Sholat 5W (${metrics.s5Done}/5)`, ok: log.udzur || metrics.s5Done === 5 },
+        { label: 'Dhuha', ok: log.udzur || log.dhuha.done },
+        { label: 'Tahajud & Witir', ok: log.udzur || (log.tahajud.tahajud && log.tahajud.witir) },
+        { label: 'Rawatib', ok: log.udzur || metrics.rDone === 5 },
+        { label: 'Dzikir Pagi/Petang', ok: log.dzikir.pagi && log.dzikir.petang },
+        { label: 'Tilawah', ok: log.tilawah.done },
+        { label: `Infak Rp${Number(log.infak.amount).toLocaleString('id-ID')}`, ok: log.infak.done },
+        { label: 'Hafalan Ayat', ok: log.hafalan.done },
+        { label: 'Murojaah', ok: log.murojaah.done },
+        { label: `Istighfar ${log.istighfar.count}×`, ok: log.istighfar.done || log.istighfar.count >= 100 }
+      ];
+
+      document.getElementById('share-card-pills').innerHTML = badges.map(b => `
+        <span class="px-2.5 py-1 rounded-full border-2 border-ink text-[11px] font-extrabold ${
+          b.ok ? 'bg-mintLight text-ink' : 'bg-white/75 text-ink/50'
+        }">
+          ${b.ok ? '✅' : '⬜'} ${b.label}
+        </span>
+      `).join('');
+
+      openModal('share-modal');
+    };
+
+    window.exportShareCardPNG = function () {
+      const canvas = document.getElementById('png-export-canvas');
+      const ctx = canvas.getContext('2d');
+      const log = getLogForDate(selectedDateStr);
+      const metrics = calculateDayMetrics(log);
+      const { streak, rank } = calculateStreakAndRank();
+      const avatarInfo = CHIBI_AVATARS[userProfile.avatarId] || CHIBI_AVATARS[0];
+
+      // Background Pastel Gradient
+      const grad = ctx.createLinearGradient(0, 0, 760, 1020);
+      grad.addColorStop(0, '#FFB3C6');
+      grad.addColorStop(0.5, '#FFF3B0');
+      grad.addColorStop(1, '#A0E9FF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 760, 1020);
+
+      // Polka dots dekorasi
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      for (let x = 40; x < 760; x += 68) {
+        for (let y = 40; y < 1020; y += 68) {
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Main White Kawaii Card
+      ctx.fillStyle = '#382647';
+      roundRect(ctx, 48, 54, 672, 920, 42, true, false);
+      ctx.fillStyle = '#FFF8FB';
+      roundRect(ctx, 42, 48, 672, 920, 42, true, true);
+
+      // Header Pill
+      ctx.fillStyle = '#D4ADFC';
+      roundRect(ctx, 210, 84, 340, 46, 23, true, true);
+      ctx.fillStyle = '#382647';
+      ctx.font = '800 22px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ YAUMIYAH MUSLIMAH ✨', 380, 115);
+
+      // Lingkaran Avatar
+      ctx.fillStyle = avatarInfo.bg;
+      ctx.beginPath();
+      ctx.arc(380, 212, 62, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#382647';
+      ctx.stroke();
+
+      // Ilustrasi Chibi Sederhana di Canvas
+      ctx.fillStyle = avatarInfo.hijab;
+      ctx.beginPath();
+      ctx.arc(380, 216, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFE5D9';
+      ctx.beginPath();
+      ctx.arc(380, 216, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#382647';
+      ctx.beginPath();
+      ctx.arc(371, 214, 3.5, 0, Math.PI * 2);
+      ctx.arc(389, 214, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(380, 222, 6, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+
+      // User Name & Metadata
+      ctx.fillStyle = '#382647';
+      ctx.font = '700 36px Fredoka, Nunito, sans-serif';
+      ctx.fillText(userProfile.displayName || 'Ukhti Shalihah', 380, 316);
+
+      ctx.fillStyle = '#6B557E';
+      ctx.font = '700 20px Nunito, sans-serif';
+      ctx.fillText(`📍 ${userProfile.city || 'Jakarta'}  •  📅 ${selectedDateStr}  •  ${rank}`, 380, 350);
+
+      // Score Box
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 88, 380, 584, 145, 28, true, true);
+
+      ctx.fillStyle = '#F25C8A';
+      ctx.font = '700 54px Fredoka, Nunito, sans-serif';
+      ctx.fillText(`${metrics.percent}% (${metrics.completedItems}/10)`, 380, 448);
+
+      ctx.fillStyle = '#382647';
+      ctx.font = '800 22px Nunito, sans-serif';
+      ctx.fillText(`🔥 Istiqomah ${streak} Hari Berturut-turut`, 380, 494);
+
+      // Daftar 10 Amalan
+      const rows = [
+        `1. Sholat 5 Waktu: ${log.udzur ? 'Udzur Syar\'i' : `${metrics.s5Done}/5`}`,
+        `2. Sholat Dhuha: ${log.udzur ? 'Udzur' : (log.dhuha.done ? `${log.dhuha.rakaat} Rakaat` : 'Belum')}`,
+        `3. Tahajud & Witir: ${log.udzur ? 'Udzur' : `${log.tahajud.tahajud ? '✓' : '○'} Tahajud | ${log.tahajud.witir ? '✓' : '○'} Witir`}`,
+        `4. Sholat Rawatib: ${log.udzur ? 'Udzur' : `${metrics.rDone}/5 Waktu`}`,
+        `5. Dzikir: ${log.dzikir.pagi ? '✓' : '○'} Pagi | ${log.dzikir.petang ? '✓' : '○'} Petang`,
+        `6. Tilawah Qur'an: ${log.tilawah.done ? 'Selesai ✓' : 'Belum'}`,
+        `7. Infak Harian: ${log.infak.done ? `Rp ${Number(log.infak.amount).toLocaleString('id-ID')}` : 'Belum'}`,
+        `8. Hafalan 1 Ayat: ${log.hafalan.done ? 'Selesai ✓' : 'Belum'}`,
+        `9. Murojaah: ${log.murojaah.done ? 'Selesai ✓' : 'Belum'}`,
+        `10. Istighfar 100×: ${log.istighfar.count}×`
+      ];
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 20px Nunito, sans-serif';
+      rows.forEach((line, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 88 + col * 298;
+        const by = 550 + row * 64;
+        ctx.fillStyle = '#A8F9D8';
+        roundRect(ctx, bx, by, 286, 50, 16, true, true);
+        ctx.fillStyle = '#382647';
+        ctx.fillText(line, bx + 16, by + 32);
+      });
+
+      // Watermark Copyright Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#382647';
+      ctx.font = '800 20px Nunito, sans-serif';
+      ctx.fillText('🌸 © 2026, Blveskeii 🌸', 380, 922);
+
+      const link = document.createElement('a');
+      link.download = `Yaumiyah-${(userProfile.displayName || 'Muslimah').replace(/\s+/g, '-')}-${selectedDateStr}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Kartu Yaumiyah PNG berhasil diunduh! 📸✨');
+    };
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) {
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#382647';
+        ctx.stroke();
+      }
+    }
+
+    window.copyReportText = function () {
+      const log = getLogForDate(selectedDateStr);
+      const metrics = calculateDayMetrics(log);
+      const { streak } = calculateStreakAndRank();
+      const summary = [
+        `✨ *YAUMIYAH MUSLIMAH* ✨`,
+        `👩 Nama: ${userProfile.displayName}`,
+        `📍 Kota: ${userProfile.city} | 📅 ${selectedDateStr}`,
+        `📊 Capaian: *${metrics.percent}%* (${metrics.completedItems}/10 Amalan)`,
+        `🔥 Streak: ${streak} Hari`,
+        ``,
+        `1. Sholat 5 Waktu: ${log.udzur ? '🌺 Udzur' : `${metrics.s5Done}/5`}`,
+        `2. Sholat Dhuha: ${log.udzur ? '🌺 Udzur' : (log.dhuha.done ? `✅ (${log.dhuha.rakaat} Rkt)` : '⬜')}`,
+        `3. Tahajud & Witir: ${log.udzur ? '🌺 Udzur' : `${log.tahajud.tahajud ? '✅' : '⬜'} Tahajud | ${log.tahajud.witir ? '✅' : '⬜'} Witir`}`,
+        `4. Rawatib: ${log.udzur ? '🌺 Udzur' : `${metrics.rDone}/5 waktu`}`,
+        `5. Dzikir: ${log.dzikir.pagi ? '✅' : '⬜'} Pagi | ${log.dzikir.petang ? '✅' : '⬜'} Petang`,
+        `6. Tilawah: ${log.tilawah.done ? '✅' : '⬜'} ${log.tilawah.note ? `(${log.tilawah.note})` : ''}`,
+        `7. Infak: ${log.infak.done ? `✅ Rp${Number(log.infak.amount).toLocaleString('id-ID')}` : '⬜'}`,
+        `8. Hafalan: ${log.hafalan.done ? '✅' : '⬜'} ${log.hafalan.note ? `(${log.hafalan.note})` : ''}`,
+        `9. Murojaah: ${log.murojaah.done ? '✅' : '⬜'} ${log.murojaah.note ? `(${log.murojaah.note})` : ''}`,
+        `10. Istighfar 100×: ${log.istighfar.count}×`,
+        ``,
+        `© 2026, Blveskeii`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Laporan yaumiyah disalin! Siap ditempel ke WhatsApp 📋✨');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    };
+
+    // ==================== UI HELPERS ====================
+    window.openModal = function (id) {
+      const m = document.getElementById(id);
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    };
+
+    window.closeModal = function (id) {
+      const m = document.getElementById(id);
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    };
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-ink text-white border-2 border-bubblegum text-xs font-extrabold px-4 py-3 rounded-2xl shadow-kawaii text-center transition-all duration-300 transform -translate-y-2 opacity-0';
+      el.textContent = msg;
+      container.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.classList.remove('-translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function launchKawaiiConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const icons = ['🌸', '✨', '💖', '🎀', '🌼', '⭐'];
+      for (let i = 0; i < 26; i++) {
+        const span = document.createElement('span');
+        span.textContent = icons[i % icons.length];
+        span.className = 'confetti-piece text-2xl';
+        span.style.left = `${Math.random() * 94}vw`;
+        span.style.animationDelay = `${Math.random() * 0.5}s`;
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 2900);
+      }
+    }
+
+    // Inisialisasi Avatar Hero di layar login
+    document.getElementById('auth-hero-avatar').innerHTML = getAvatarSVG(0);
+  </script>
+</body>
+</html>
+```
